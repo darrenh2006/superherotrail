@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superhero Trail: Rise of Null</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #080f20;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: linear-gradient(120deg, #102c50, #17113c);
+    border-bottom: 2px solid #46d9ff;
+}
+
+header h1 {
+    color: #54ddff;
+    font-size: clamp(30px, 6vw, 52px);
+    margin: 5px;
+}
+
+header p { color: #c1d7f5; }
+
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: #152542;
+    border: 1px solid #365277;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+h2 { color: #6cddff; }
+
+.location {
+    color: #ffd166;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.story {
+    line-height: 1.7;
+    color: #dce8fa;
+}
+
+.heroes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.hero-card {
+    background: #203657;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.hero-card .emoji { font-size: 35px; }
+.hero-card p { color: #b8c9e3; font-size: 13px; }
+
+button {
+    background: #43c9ed;
+    color: #071426;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+button:hover { background: #ffffff; }
+
+.choice {
+    background: #203b61;
+    color: white;
+    border: 1px solid #4c709e;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.choice:hover {
+    background: #2b527d;
+    color: white;
+    border-color: #55dcff;
+}
+
+.choice small {
+    display: block;
+    color: #c0d5ed;
+    font-weight: normal;
+}
+
+.stat { margin: 15px 0; }
+
+.stat-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.bar {
+    height: 10px;
+    background: #344663;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28b7e4, #79e8c2);
+    transition: width .3s;
+}
+
+.resources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.resource {
+    background: #0d192d;
+    padding: 12px;
+    border-radius: 9px;
+    color: #b9cce8;
+}
+
+.resource strong {
+    display: block;
+    color: white;
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+#result {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #030817eF;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.result-box {
+    background: #172b4b;
+    border: 1px solid #5b83b3;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 550px;
+    width: 100%;
+    line-height: 1.6;
+}
+
+.result-box p { color: #d3e2f7; }
+
+#resultTitle { color: #64dcff; }
+
+.footer {
+    text-align: center;
+    color: #8da5c6;
+    padding: 20px;
+}
+
+
+/* 2D animated adventure-game layer */
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% -15%,rgba(37,108,177,.32),transparent 55%),linear-gradient(#080f20,#0b1730 55%,#080f20)}
+header{position:relative;overflow:hidden;isolation:isolate;animation:arrive .8s ease both}
+header:before{content:"";position:absolute;z-index:-1;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 70px,rgba(84,221,255,.09) 72px 74px,transparent 76px 145px);animation:sweep 12s linear infinite}
+header h1{text-shadow:0 0 12px #54ddff,0 0 28px #54ddff66;animation:float 3s ease-in-out infinite}
+.panel{position:relative;overflow:hidden;box-shadow:0 12px 32px #0004;animation:arrive .65s ease both}
+.city-scene{height:190px;margin:-22px -22px 20px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#101d48,#263c70 60%,#e26b56);border-bottom:3px solid #ffd166;transition:background .5s}
+.city-scene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:43px 37px;opacity:.55;animation:stars 24s linear infinite}
+.scene-skyline{position:absolute;bottom:0;left:0;right:0;height:105px;background:repeating-linear-gradient(90deg,#101a34 0 34px,transparent 35px 48px);clip-path:polygon(0 30%,7% 30%,7% 0,14% 0,14% 42%,21% 42%,21% 13%,30% 13%,30% 35%,39% 35%,39% 4%,47% 4%,47% 30%,58% 30%,58% 12%,67% 12%,67% 40%,77% 40%,77% 5%,85% 5%,85% 30%,94% 30%,94% 18%,100% 18%,100% 100%,0 100%)}
+.scene-skyline:after{content:"";position:absolute;inset:20px 0 0;background:repeating-linear-gradient(90deg,transparent 0 22px,#ffd16699 23px 26px,transparent 27px 43px)}
+.scene-moon{position:absolute;width:45px;height:45px;right:12%;top:22px;border-radius:50%;background:#ffe7a6;box-shadow:0 0 24px #ffe7a699;animation:glow 4s infinite}
+.scene-cloud{position:absolute;width:100px;height:24px;top:42px;left:-120px;border-radius:30px;background:#c0daff44;filter:blur(2px)}
+.scene-cloud:before,.scene-cloud:after{content:"";position:absolute;bottom:7px;width:40px;height:35px;border-radius:50%;background:inherit}
+.scene-cloud:before{left:16px}.scene-cloud:after{right:15px;width:32px;height:29px}
+.cloud-one{animation:cloud 23s linear infinite}.cloud-two{top:76px;opacity:.7;transform:scale(.7);animation:cloud 31s 4s linear infinite}
+.scene-ground{position:absolute;bottom:0;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#111a2d 0 34px,#263c58 35px 38px)}
+.scene-hero{position:absolute;z-index:2;bottom:4px;left:12%;font-size:55px;filter:drop-shadow(0 0 12px #54ddff);animation:float 2.2s ease-in-out infinite}
+.scene-lightning{position:absolute;z-index:3;top:0;right:30%;width:42px;height:100%;opacity:0;background:linear-gradient(110deg,transparent 38%,#fff 49%,#54ddffb3 53%,transparent 64%);clip-path:polygon(60% 0,100% 0,56% 43%,83% 43%,15% 100%,38% 53%,12% 53%)}
+.city-scene[data-city="CHICAGO"]{background:linear-gradient(#111b43,#426b91 68%,#e99b68)}
+.city-scene[data-city="KANSAS CITY"]{background:linear-gradient(#172044,#78547b 70%,#f0a66f)}
+.city-scene[data-city="NULL HEADQUARTERS"]{background:linear-gradient(#080817,#28204d 65%,#8e365e)}
+.city-scene[data-city="NULL HEADQUARTERS"] .scene-moon{background:#e8a4ff;box-shadow:0 0 28px #b44dff}
+.hero-card{border:1px solid #54ddff30;transition:transform .25s,background .25s,box-shadow .25s;animation:popin .55s both}
+.hero-card:nth-child(2){animation-delay:.08s}.hero-card:nth-child(3){animation-delay:.16s}.hero-card:nth-child(4){animation-delay:.24s}
+.hero-card:hover{transform:translateY(-6px) scale(1.025);background:#29466e;box-shadow:0 8px 24px #54ddff30}
+.hero-card .emoji{display:inline-block;filter:drop-shadow(0 0 8px #54ddff55);animation:float 2.4s ease-in-out infinite}
+button{position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 18px #43c9ed3d}
+button:active{transform:scale(.98)}
+.choice{animation:slidein .4s both;margin-bottom:3px}.choice:nth-child(2){animation-delay:.08s}.choice:nth-child(3){animation-delay:.16s}
+.fill{position:relative;overflow:hidden;box-shadow:0 0 10px #54ddff55}
+.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff70,transparent);animation:shine 2.5s linear infinite}
+#result{backdrop-filter:blur(7px)}.result-box{position:relative;overflow:hidden;box-shadow:0 0 45px #54ddff30;animation:resultpop .45s ease both}
+.result-box:before{content:"✦";position:absolute;right:22px;top:10px;color:#ffd166;font-size:35px;animation:glow 1.8s infinite}
+body.action-lightning .scene-lightning{animation:flash .7s ease}
+body.action-stealth .scene-hero{animation:stealth .9s ease}
+body.action-heal .scene-hero{animation:heal .9s ease}
+body.action-punch .scene-hero{animation:punch .65s ease}
+body.action-explosion .mission-panel{animation:shake .45s ease}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sweep{to{transform:translateX(16%)}}@keyframes float{50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes stars{to{background-position:86px 74px}}@keyframes cloud{to{left:110%}}
+@keyframes glow{50%{filter:brightness(1.4);box-shadow:0 0 38px #ffe7a6}}
+@keyframes popin{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes slidein{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes shine{to{transform:translateX(100%)}}@keyframes resultpop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes flash{0%,100%{opacity:0}20%,55%{opacity:1}}
+@keyframes stealth{0%,100%{opacity:1;transform:none}45%{opacity:.08;transform:translateX(35px)}70%{opacity:.4}}
+@keyframes heal{50%{filter:drop-shadow(0 0 25px #79e8c2) brightness(1.5);transform:translateY(-12px) scale(1.15)}}
+@keyframes punch{35%{transform:translateX(38px) rotate(-18deg) scale(1.2)}65%{transform:translateX(8px) rotate(8deg)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(max-width:750px){.city-scene{height:155px}.scene-hero{font-size:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media(max-width:750px) {
+    .game-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SUPERHERO TRAIL</h1>
+    <p>RISE OF NULL — An Interactive Superhero Adventure</p>
+</header>
+
+<main>
+
+<div class="game-layout">
+
+<section class="panel mission-panel">
+    <div class="city-scene" id="cityScene" aria-hidden="true"><div class="scene-skyline"></div><div class="scene-moon"></div><div class="scene-cloud cloud-one"></div><div class="scene-cloud cloud-two"></div><div class="scene-lightning"></div><div class="scene-ground"></div><div class="scene-hero">🦸</div></div>
+    <div class="location" id="location"></div>
+    <h2 id="missionTitle"></h2>
+    <p class="story" id="story"></p>
+
+    <h3>What will your team do?</h3>
+    <div id="choices"></div>
+</section>
+
+<aside>
+
+<section class="panel">
+    <h2>Your Heroes</h2>
+
+    <div class="heroes">
+        <div class="hero-card">
+            <div class="emoji">🛡️</div>
+            <strong>Vanguard</strong>
+            <p>Team leader and protector.</p>
+        </div>
+
+        <div class="hero-card">
+            <div class="emoji">⚡</div>
+            <strong>Volt</strong>
+            <p>Controls electricity.</p>
+        </div>
+
+        <div class="hero-card">
+            <div class="emoji">👻</div>
+            <strong>Wisp</strong>
+            <p>Stealth and infiltration.</p>
+        </div>
+
+        <div class="hero-card">
+            <div class="emoji">💚</div>
+            <strong>Patch</strong>
+            <p>Team medic and healer.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Team Condition</h2>
+    <div id="stats"></div>
+
+    <div class="resources">
+        <div class="resource">💵 Money<strong id="money"></strong></div>
+        <div class="resource">🎒 Supplies<strong id="supplies"></strong></div>
+        <div class="resource">🧍 Civilians saved<strong id="civilians"></strong></div>
+        <div class="resource">📅 Days traveled<strong id="days"></strong></div>
+    </div>
+</section>
+
+</aside>
+</div>
+
+<p class="footer">Every decision matters. Can your team stop Null?</p>
+</main>
+
+<div id="result">
+    <div class="result-box">
+        <h2 id="resultTitle"></h2>
+        <p id="resultStory"></p>
+        <p id="resultImpact"></p>
+        <button id="continueButton" onclick="continueGame()">Continue</button>
+    </div>
+</div>
+
+<script>
+
+const missions = [
+
+{
+city:"DETROIT",
+title:"Detroit Hospital Crisis",
+story:"Null's drones have attacked a Detroit hospital. The power is failing, patients are trapped, and civilians desperately need help.",
+choices:[
+["Restore the hospital power","Volt uses his electricity powers to restart the generators.",{energy:-14,morale:7,trust:8,civilians:18}],
+["Evacuate the patients","Vanguard and Patch lead civilians to safety.",{energy:-8,health:-3,morale:10,trust:12,supplies:-1,civilians:25}],
+["Disable the drones","Wisp sneaks into the control area to stop the attack.",{energy:-10,health:-7,trust:5,civilians:10}]
+]
+},
+
+{
+city:"DETROIT",
+title:"The Broken Bridge",
+story:"A bridge has collapsed during a Null attack. Dozens of civilians are stranded. Your team must find a way to get them across safely.",
+choices:[
+["Vanguard holds the bridge","Vanguard uses his strength to stabilize the structure.",{health:-12,energy:-12,morale:8,trust:10,supplies:-1,civilians:22}],
+["Wisp finds another route","Wisp discovers a maintenance passage beneath the bridge.",{energy:-8,morale:4,trust:6,civilians:15}],
+["Build an emergency ramp","Your team uses its supplies to make a crossing.",{health:-2,energy:-5,money:-40,supplies:-3,civilians:20}]
+]
+},
+
+{
+city:"CHICAGO",
+title:"Chicago Supply Depot",
+story:"Your team reaches Chicago. A supply depot contains food and medical equipment, but a group of survivors is guarding it.",
+choices:[
+["Negotiate with survivors","Vanguard promises to protect the depot and share resources.",{energy:-3,morale:10,trust:13,supplies:4,civilians:8}],
+["Buy the supplies","You pay the survivors for the equipment.",{money:-100,supplies:6,trust:4,civilians:4}],
+["Sneak into the depot","Wisp retrieves supplies without starting a fight.",{energy:-12,health:-5,morale:-4,trust:-5,supplies:5}]
+]
+},
+
+{
+city:"CHICAGO",
+title:"Subway Survivors",
+story:"A subway tunnel has flooded. Survivors are trapped underground while the water continues to rise.",
+choices:[
+["Patch leads the rescue","Patch treats injured survivors while the team guides people out.",{energy:-10,health:-3,morale:12,trust:12,supplies:-2,civilians:24}],
+["Volt powers the pumps","Volt activates the emergency water pumps.",{energy:-18,health:-2,morale:7,trust:8,civilians:18}],
+["Secure the entrance","The team protects the area while waiting for emergency responders.",{energy:-3,morale:-2,trust:4,supplies:-1,civilians:12}]
+]
+},
+
+{
+city:"KANSAS CITY",
+title:"Volt Captured",
+story:"Null's hunters ambush the team. Volt is captured and taken away in an armored transport. Your team must decide how to rescue him.",
+choices:[
+["Launch a direct rescue","Vanguard leads an assault on the transport.",{energy:-15,health:-15,morale:8,trust:10,supplies:-2}],
+["Wisp infiltrates the transport","Wisp attempts to free Volt without alerting the guards.",{energy:-12,health:-5,morale:10,trust:12}],
+["Track the convoy","The team follows the transport and prepares a safer rescue.",{energy:-5,morale:-5,trust:-2,supplies:-1}]
+]
+},
+
+{
+city:"KANSAS CITY",
+title:"The Merchant's Deal",
+story:"A traveling merchant offers the team a powerful energy cell. It could help against Null, but the price is high.",
+choices:[
+["Buy the energy cell","You spend money to strengthen the team.",{energy:18,morale:4,trust:4,money:-140}],
+["Trade your supplies","You exchange medical equipment and food for the cell.",{energy:15,supplies:-3,morale:1}],
+["Decline the offer","The team saves its resources for the final battle.",{morale:2}]
+]
+},
+
+{
+city:"NULL HEADQUARTERS",
+title:"The City Core",
+story:"Your team finally reaches Null's headquarters. A powerful shield protects the central tower. The team must destroy its power source.",
+choices:[
+["Overload the shield","Volt attacks the shield with a powerful energy surge.",{energy:-22,health:-5,morale:8,trust:8}],
+["Sabotage the generators","Wisp sneaks into the compound to disable the generators.",{energy:-14,health:-8,morale:5,trust:6,supplies:-1}],
+["Launch a coordinated assault","All four heroes attack the shield together.",{energy:-18,health:-14,morale:10,trust:10,supplies:-2}]
+]
+},
+
+{
+city:"NULL HEADQUARTERS",
+title:"The Final Battle",
+story:"Null is waiting inside the city core. The machine intelligence threatens to take control of the entire region. This is your team's final chance.",
+choices:[
+["Vanguard confronts Null","Vanguard draws Null's attention while the others attack the core.",{energy:-15,health:-18,morale:12,trust:12}],
+["Volt and Wisp attack together","The heroes combine electricity and stealth to disable Null.",{energy:-24,health:-8,morale:10,trust:10}],
+["Patch protects the team","Patch keeps the team alive through one final coordinated assault.",{energy:-12,health:5,morale:14,trust:14,supplies:-2}]
+]
+}
+
+];
+
+let state = {
+health:100,
+energy:100,
+morale:80,
+trust:70,
+money:500,
+supplies:10,
+civilians:0,
+days:0,
+mission:0
+};
+
+function updateStats() {
+
+let names = ["health","energy","morale","trust"];
+
+document.getElementById("stats").innerHTML =
+names.map(name => `
+<div class="stat">
+<div class="stat-label">
+<span>${name.toUpperCase()}</span>
+<strong>${state[name]} / 100</strong>
+</div>
+<div class="bar">
+<div class="fill" style="width:${state[name]}%"></div>
+</div>
+</div>
+`).join("");
+
+document.getElementById("money").textContent="$"+state.money;
+document.getElementById("supplies").textContent=state.supplies;
+document.getElementById("civilians").textContent=state.civilians;
+document.getElementById("days").textContent=state.days;
+
+}
+
+function showMission() {
+
+let mission = missions[state.mission];
+
+document.getElementById("location").textContent=mission.city;
+    const scene=document.getElementById("cityScene"); if(scene) scene.dataset.city=mission.city;
+document.getElementById("missionTitle").textContent=
+"MISSION "+(state.mission+1)+": "+mission.title;
+
+document.getElementById("story").textContent=mission.story;
+
+let choices=document.getElementById("choices");
+choices.innerHTML="";
+
+mission.choices.forEach((choice,index)=>{
+
+let button=document.createElement("button");
+button.className="choice";
+
+button.innerHTML=
+"<strong>"+(index+1)+". "+choice[0]+"</strong><small>"+choice[1]+"</small>";
+
+button.onclick=()=>makeChoice(index);
+
+choices.appendChild(button);
+
+});
+
+updateStats();
+
+}
+
+function makeChoice(index) {
+
+let mission=missions[state.mission];
+let choice=mission.choices[index];
+let changes=choice[2];
+    document.body.classList.remove("action-punch","action-lightning","action-stealth","action-heal","action-explosion");
+    const actionText=(choice[0]+" "+choice[1]).toLowerCase();
+    let effect="action-explosion";
+    if(actionText.includes("volt")||actionText.includes("power")||actionText.includes("electric")||actionText.includes("overload")) effect="action-lightning";
+    else if(actionText.includes("wisp")||actionText.includes("sneak")||actionText.includes("infiltrat")) effect="action-stealth";
+    else if(actionText.includes("patch")||actionText.includes("heal")||actionText.includes("protect")) effect="action-heal";
+    else if(actionText.includes("vanguard")||actionText.includes("assault")||actionText.includes("confront")) effect="action-punch";
+    document.body.classList.add(effect);
+    window.setTimeout(()=>document.body.classList.remove(effect),950);
+
+for(let key of ["health","energy","morale","trust"]) {
+    state[key]=Math.max(0,Math.min(100,state[key]+(changes[key]||0)));
+}
+
+state.money=Math.max(0,state.money+(changes.money||0));
+state.supplies=Math.max(0,state.supplies+(changes.supplies||0));
+state.civilians+=changes.civilians||0;
+state.days+=2;
+
+document.getElementById("resultTitle").textContent=choice[0];
+
+document.getElementById("resultStory").textContent=choice[1];
+
+let impact=Object.entries(changes)
+.map(([key,value])=>key.toUpperCase()+" "+(value>0?"+":"")+value)
+.join(" | ");
+
+document.getElementById("resultImpact").textContent=
+"TEAM IMPACT: "+impact;
+
+document.getElementById("continueButton").textContent=
+state.mission===missions.length-1?"View Final Results":"Continue Journey";
+
+document.getElementById("result").style.display="flex";
+
+updateStats();
+
+}
+
+function continueGame() {
+
+document.getElementById("result").style.display="none";
+
+if(state.mission<missions.length-1) {
+
+    state.mission++;
+    showMission();
+
+} else {
+
+    showEnding();
+
+}
+
+}
+
+function showEnding() {
+
+let score=state.health+state.energy+state.morale+state.trust;
+
+let title;
+let story;
+
+if(state.health>0 && state.energy>0 && score>=250) {
+
+    title="VICTORY: THE HEROES RISE!";
+    story="Your team defeated Null! The region is finally free. The civilians you saved will remember your courage.";
+
+} else if(state.health>0) {
+
+    title="A COSTLY VICTORY";
+    story="Null has been defeated, but your team has suffered. Rebuilding will take time, and your heroes will need to recover.";
+
+} else {
+
+    title="THE TRAIL ENDS";
+    story="Your team could not survive the final battle. Null remains in control. The journey was difficult, but the people you helped will remember your sacrifice.";
+
+}
+
+document.getElementById("resultTitle").textContent=title;
+
+document.getElementById("resultStory").textContent=story;
+
+document.getElementById("resultImpact").textContent=
+"FINAL RESULTS: Civilians saved: "+state.civilians+
+" | Health: "+state.health+
+" | Energy: "+state.energy+
+" | Morale: "+state.morale+
+" | Trust: "+state.trust+
+" | Days traveled: "+state.days;
+
+document.getElementById("continueButton").textContent="Play Again";
+
+document.getElementById("continueButton").onclick=resetGame;
+
+document.getElementById("result").style.display="flex";
+
+}
+
+function resetGame() {
+
+state={
+health:100,
+energy:100,
+morale:80,
+trust:70,
+money:500,
+supplies:10,
+civilians:0,
+days:0,
+mission:0
+};
+
+document.getElementById("result").style.display="none";
+document.getElementById("continueButton").onclick=continueGame;
+
+showMission();
+
+}
+
+showMission();
+
+</script>
+</body>
+</html>
